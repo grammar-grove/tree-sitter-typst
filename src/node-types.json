@@ -1584,6 +1584,10 @@
           "named": true
         },
         {
+          "type": "row",
+          "named": true
+        },
+        {
           "type": "tagged",
           "named": true
         }
@@ -5625,6 +5629,25 @@
         },
         {
           "type": "symbol",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "row",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "tagged",
           "named": true
         }
       ]

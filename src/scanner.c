@@ -84,7 +84,10 @@ enum container {
 	// the distance to the original value correspond to the level of the section
 };
 
-#define MAX_HEADING_LEVEL (UINT8_MAX - CONTAINER_SECTION)
+// Nesting is bounded so that restoring the state before each token stays cheap. ~keep
+#define MAX_DEPTH 1024
+// An entry takes at most five bytes, so this many always fit.
+#define SHALLOW_DEPTH 128
 
 // when a container ends
 enum termination {
@@ -187,8 +190,9 @@ static uint32_t vec_u32_pop(struct vec_u32* self) {
 	}
 	return self->vec[--self->len];
 }
-// The serialized state has a fixed size, so it is packed: each column as a LEB128 varint of its zigzag difference from
-// the previous one (one byte for the usual small steps) and each container kind in one byte. ~keep
+// The serialized state has a fixed size, so it is packed: integers are LEB128 varints, the indentation columns are
+// zigzag differences from the previous column, and both stacks are run-length encoded, so that uniform nesting takes a
+// few bytes. ~keep
 static bool write_varint(char* buffer, size_t* at, uint64_t value) {
 	do {
 		if (*at >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
@@ -210,6 +214,28 @@ static bool read_varint(const char* buffer, size_t length, size_t* at, uint64_t*
 	}
 	return false;
 }
+// The low bit of a value says whether a repeat count follows.
+static bool write_run(char* buffer, size_t* at, uint64_t value, size_t count) {
+	if (!write_varint(buffer, at, value << 1 | (count > 1))) {
+		return false;
+	}
+	return count == 1 || write_varint(buffer, at, count);
+}
+static bool read_run(const char* buffer, size_t length, size_t* at, uint64_t* value, uint64_t* count) {
+	if (!read_varint(buffer, length, at, value)) {
+		return false;
+	}
+	*count = 1;
+	if ((*value & 1) && !read_varint(buffer, length, at, count)) {
+		return false;
+	}
+	*value >>= 1;
+	return true;
+}
+static uint64_t column_delta(const struct vec_u32* columns, size_t at) {
+	int64_t delta = (int64_t)columns->vec[at] - (at == 0 ? 0 : columns->vec[at - 1]);
+	return delta < 0 ? ((uint64_t)-delta << 1) - 1 : (uint64_t)delta << 1;
+}
 //////////////////////////////////////////////////////////////////// vec<u32> //
 
 
@@ -221,9 +247,9 @@ struct scanner {
 	struct vec_u32 worker;
 	// if directly after a token which is not space or comment token
 	bool immediate;
-	uint8_t heading_level;
+	uint32_t heading_level;
 	bool line_start;
-	uint8_t raw_level;
+	uint32_t raw_level;
 };
 
 static void scanner_redent(struct scanner* self, uint32_t col) {
@@ -354,29 +380,34 @@ unsigned tree_sitter_typst_external_scanner_serialize(
 	char *buffer
 ) {
 	struct scanner* self = payload;
-	// The state is written all-or-nothing. If it does not fit, return 0: tree-sitter then calls deserialize with
-	// length == 0, which rebuilds the base state the scanner starts from. ~keep
-	size_t at = 0;
-	buffer[at++] = self->immediate;
-	buffer[at++] = self->heading_level;
-	buffer[at++] = self->line_start;
-	buffer[at++] = self->raw_level;
-	if (!write_varint(buffer, &at, self->indentation.len)) {
+	// The state is written all-or-nothing: 0 when it does not fit, which the scanner never lets happen for a token it
+	// accepts. ~keep
+	if (self->indentation.len > MAX_DEPTH || self->containers.len > MAX_DEPTH) {
 		return 0;
 	}
-	uint32_t previous = 0;
-	for (size_t i = 0; i < self->indentation.len; i++) {
-		int64_t delta = (int64_t)self->indentation.vec[i] - previous;
-		previous = self->indentation.vec[i];
-		if (!write_varint(buffer, &at, delta < 0 ? ((uint64_t)-delta << 1) - 1 : (uint64_t)delta << 1)) {
+	size_t at = 0;
+	buffer[at++] = self->immediate;
+	buffer[at++] = self->line_start;
+	if (
+		!write_varint(buffer, &at, self->heading_level) ||
+		!write_varint(buffer, &at, self->raw_level) ||
+		!write_varint(buffer, &at, self->indentation.len)
+	) {
+		return 0;
+	}
+	for (size_t i = 0, run = 1; i < self->indentation.len; i += run) {
+		uint64_t delta = column_delta(&self->indentation, i);
+		for (run = 1; i + run < self->indentation.len && column_delta(&self->indentation, i + run) == delta; run++) {}
+		if (!write_run(buffer, &at, delta, run)) {
 			return 0;
 		}
 	}
-	if (self->containers.len > TREE_SITTER_SERIALIZATION_BUFFER_SIZE - at) {
-		return 0;
-	}
-	for (size_t i = 0; i < self->containers.len; i++) {
-		buffer[at++] = (char)self->containers.vec[i];
+	for (size_t i = 0, run = 1; i < self->containers.len; i += run) {
+		uint32_t kind = self->containers.vec[i];
+		for (run = 1; i + run < self->containers.len && self->containers.vec[i + run] == kind; run++) {}
+		if (!write_run(buffer, &at, kind, run)) {
+			return 0;
+		}
 	}
 	return (unsigned)at;
 }
@@ -386,29 +417,46 @@ unsigned tree_sitter_typst_external_scanner_serialize(
 // caller then installs the base state. ~keep
 static bool scanner_try_deserialize(struct scanner* self, const char* buffer, size_t length) {
 	size_t at = 0;
-	uint64_t count = 0;
-	if (length < 4) {
+	uint64_t heading_level = 0;
+	uint64_t raw_level = 0;
+	uint64_t columns = 0;
+	if (length < 2) {
 		return false;
 	}
 	self->immediate = buffer[at++];
-	self->heading_level = buffer[at++];
 	self->line_start = buffer[at++];
-	self->raw_level = buffer[at++];
-	if (!read_varint(buffer, length, &at, &count)) {
+	if (
+		!read_varint(buffer, length, &at, &heading_level) ||
+		!read_varint(buffer, length, &at, &raw_level) ||
+		!read_varint(buffer, length, &at, &columns) ||
+		columns > MAX_DEPTH
+	) {
 		return false;
 	}
+	self->heading_level = (uint32_t)heading_level;
+	self->raw_level = (uint32_t)raw_level;
 	uint32_t previous = 0;
-	for (uint64_t i = 0; i < count; i++) {
+	while (self->indentation.len < columns) {
 		uint64_t zigzag = 0;
-		if (!read_varint(buffer, length, &at, &zigzag)) {
+		uint64_t run = 0;
+		if (!read_run(buffer, length, &at, &zigzag, &run) || run > columns - self->indentation.len) {
 			return false;
 		}
 		int64_t delta = (zigzag & 1) ? -(int64_t)(zigzag >> 1) - 1 : (int64_t)(zigzag >> 1);
-		previous = (uint32_t)(previous + delta);
-		vec_u32_push(&self->indentation, previous);
+		while (run-- > 0) {
+			previous = (uint32_t)(previous + delta);
+			vec_u32_push(&self->indentation, previous);
+		}
 	}
 	while (at < length) {
-		vec_u32_push(&self->containers, (uint8_t)buffer[at++]);
+		uint64_t kind = 0;
+		uint64_t run = 0;
+		if (!read_run(buffer, length, &at, &kind, &run) || run > MAX_DEPTH - self->containers.len) {
+			return false;
+		}
+		while (run-- > 0) {
+			vec_u32_push(&self->containers, (uint32_t)kind);
+		}
 	}
 	return true;
 }
@@ -531,7 +579,7 @@ static bool skip_trivia(TSLexer* lexer) {
 	}
 }
 
-bool tree_sitter_typst_external_scanner_scan(
+static bool scan(
 	void *payload,
 	TSLexer *lexer,
 	const bool *valid_symbols
@@ -602,11 +650,8 @@ bool tree_sitter_typst_external_scanner_scan(
 		lex_advance();
 		lex_advance_if(lex_next == '`');
 		lex_advance_if(lex_next == '`');
-		uint8_t level = 3;
+		uint32_t level = 3;
 		while (lex_next == '`') {
-			if (level == UINT8_MAX) {
-				return false;
-			}
 			lex_advance();
 			level += 1;
 		}
@@ -618,7 +663,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_RAW_BLCK_BLOB]) {
 		assert(self->raw_level >= 3, "invalid raw level value %d", self->raw_level);
 		while (!lexer->eof(lexer)) {
-			uint8_t level = 0;
+			uint32_t level = 0;
 			while (lex_next == '`') {
 				lex_advance();
 				level += 1;
@@ -635,7 +680,7 @@ bool tree_sitter_typst_external_scanner_scan(
 
 	if (valid_symbols[TOKEN_RAW_BLCK_RDLM]) {
 		assert(self->raw_level >= 3, "invalid raw level value %d", self->raw_level);
-		for (uint8_t level = 0; level < self->raw_level; level += 1) {
+		for (uint32_t level = 0; level < self->raw_level; level += 1) {
 			lex_advance_if(lex_next == '`');
 		}
 		self->raw_level = 0;
@@ -961,15 +1006,14 @@ bool tree_sitter_typst_external_scanner_scan(
 			lexer->eof(lexer)
 		) {
 			if (self->containers.len > 0 && scanner_container_at(self, 0) >= CONTAINER_SECTION) {
-				uint8_t level = scanner_container_at(self, 0) - CONTAINER_SECTION;
+				uint32_t level = scanner_container_at(self, 0) - CONTAINER_SECTION;
 				if (count <= level) {
 					scanner_container_pop(self);
 					lexer->result_symbol = TOKEN_TERMINATION;
 					return true;
 				}
 			}
-			// Each section container is serialized as one byte. ~keep
-			self->heading_level = count > MAX_HEADING_LEVEL ? MAX_HEADING_LEVEL : count;
+			self->heading_level = count;
 			self->line_start = false;
 			switch (count) {
 				case 1: lex_accept(TOKEN_HEAD_1);
@@ -1212,4 +1256,29 @@ bool tree_sitter_typst_external_scanner_scan(
 	}
 
 	return false;
+}
+
+bool tree_sitter_typst_external_scanner_scan(
+	void *payload,
+	TSLexer *lexer,
+	const bool *valid_symbols
+) {
+	struct scanner* self = payload;
+	// One token adds at most one entry to a stack, and a shallow state always fits.
+	if (self->indentation.len + self->containers.len < SHALLOW_DEPTH) {
+		return scan(payload, lexer, valid_symbols);
+	}
+	char before[TREE_SITTER_SERIALIZATION_BUFFER_SIZE];
+	char after[TREE_SITTER_SERIALIZATION_BUFFER_SIZE];
+	unsigned length = tree_sitter_typst_external_scanner_serialize(payload, before);
+	if (!scan(payload, lexer, valid_symbols)) {
+		return false;
+	}
+	// A token that nests deeper than the state can hold becomes the error-recovery token, which no rule accepts: a parse
+	// error, instead of dropping the state or flattening the nesting. ~keep
+	if (tree_sitter_typst_external_scanner_serialize(payload, after) == 0) {
+		tree_sitter_typst_external_scanner_deserialize(payload, before, length);
+		lexer->result_symbol = TOKEN_RECOVERY;
+	}
+	return true;
 }

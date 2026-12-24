@@ -1,0 +1,8 @@
+The inputs in test/corpus/typst.scm are taken from the test suite (tests/suite) of Typst,
+https://github.com/typst/typst, which is licensed under the Apache License, Version 2.0 (see LICENSE-APACHE).
+Typst's license file names no copyright holder and its NOTICE file lists only third-party components that
+are not part of the test suite.
+
+Modifications: the test files were concatenated into Tree-sitter corpus format by the upstream
+tree-sitter-typst project (commit aa4827d8d5dca01fb0bd293211d1b6955e7f5a15), and the expected syntax trees
+in that file describe this grammar.

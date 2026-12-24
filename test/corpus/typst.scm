@@ -24519,24 +24519,27 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -24659,24 +24662,27 @@ $ x_"1,2" = frac(-b plus.minus sqrt(b^2 - 4 a c), 2 a) $
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -24910,24 +24916,27 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -24985,24 +24994,27 @@ $ A = mat(
       (symbol)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -67696,10 +67708,11 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (row
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -67785,18 +67798,20 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (symbol)
-                (symbol)
-                (ident))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -67806,14 +67821,16 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (ident)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (symbol)
+                  (symbol)
+                  (ident))))))
         (string))))
   (code
     (call
@@ -67823,14 +67840,16 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -67840,23 +67859,26 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -67866,23 +67888,25 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -67892,23 +67916,25 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (code
     (call
@@ -67918,23 +67944,25 @@ typst/call/math-call-spread-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (symbol)
-                (symbol)
-                (code
-                  (call
-                    (ident)
-                    (group
-                      (number)
-                      (number))))))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (symbol)
+                  (symbol)
+                  (code
+                    (call
+                      (ident)
+                      (group
+                        (number)
+                        (number)))))))))
         (string))))
   (parbreak))
 
@@ -68059,10 +68087,12 @@ $ pi(a;b) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))))))
   (parbreak))
 
 ====================|||
@@ -68084,11 +68114,13 @@ $ mat(#"code"; "wins") $
     (formula
       (call
         (ident)
-        (formula
-          (code
-            (string)))
-        (formula
-          (string)))))
+        (row
+          (formula
+            (code
+              (string))))
+        (row
+          (formula
+            (string))))))
   (math
     (formula
       (call
@@ -68145,10 +68177,12 @@ typst/call/math-call-2d-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68158,12 +68192,14 @@ typst/call/math-call-2d-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter))
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68173,18 +68209,21 @@ typst/call/math-call-2d-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter))
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))
+                (formula
+                  (letter))))))
         (string))))
   (parbreak))
 
@@ -68266,14 +68305,16 @@ typst/call/math-call-2d-named-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -68287,14 +68328,16 @@ typst/call/math-call-2d-named-repr
                 (ident)
                 (formula
                   (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -68304,18 +68347,66 @@ typst/call/math-call-2d-named-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
                   (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (string))))
   (code
     (call
@@ -68325,71 +68416,56 @@ typst/call/math-call-2d-named-repr
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))
+                (formula
+                  (number))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter)))))))
+        (string))))
+  (code
+    (call
+      (ident)
+      (group
+        (math
+          (formula
+            (call
+              (ident)
               (tagged
                 (ident)
                 (formula
                   (letter)))
-              (formula
-                (number))
-              (formula
-                (number)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
-                (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
-                (formula
-                  (letter)))
-              (formula
-                (number)))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
               (formula
                 (number))
               (formula
@@ -68409,35 +68485,13 @@ typst/call/math-call-2d-named-repr
           (formula
             (call
               (ident)
-              (tagged
-                (ident)
+              (row
                 (formula
-                  (letter)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (tagged
-                (ident)
+                  (number))
                 (formula
-                  (letter))))))
-        (string))))
-  (code
-    (call
-      (ident)
-      (group
-        (math
-          (formula
-            (call
-              (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -68451,18 +68505,20 @@ typst/call/math-call-2d-named-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (symbol)
-                (letter)
-                (symbol)
-                (letter))
-              (tagged
-                (ident)
+              (row
                 (formula
-                  (letter)))
-              (formula
-                (letter)))))
+                  (letter)
+                  (symbol)
+                  (letter)
+                  (symbol)
+                  (letter))
+                (tagged
+                  (ident)
+                  (formula
+                    (letter))))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68552,12 +68608,14 @@ typst/call/math-call-2d-escape-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)
+                  (escape)
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68567,14 +68625,16 @@ typst/call/math-call-2d-escape-repr
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (escape)
-                (letter)
-                (escape)
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)
+                  (escape)
+                  (letter)
+                  (escape)
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68695,10 +68755,12 @@ typst/call/math-call-2d-repr-structure
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68708,10 +68770,12 @@ typst/call/math-call-2d-repr-structure
           (formula
             (call
               (ident)
-              (formula
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68721,12 +68785,14 @@ typst/call/math-call-2d-repr-structure
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (letter))
+              (row
+                (formula
+                  (letter)
+                  (letter)))
               (comment)
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68736,12 +68802,14 @@ typst/call/math-call-2d-repr-structure
           (formula
             (call
               (ident)
-              (formula
-                (letter)
-                (comment)
-                (letter))
-              (formula
-                (letter)))))
+              (row
+                (formula
+                  (letter)
+                  (comment)
+                  (letter)))
+              (row
+                (formula
+                  (letter))))))
         (string))))
   (code
     (call
@@ -68752,10 +68820,11 @@ typst/call/math-call-2d-repr-structure
             (call
               (ident)
               (comment)
-              (formula
-                (letter)
-                (comment)
-                (letter))
+              (row
+                (formula
+                  (letter)
+                  (comment)
+                  (letter)))
               (comment))))
         (string))))
   (code
@@ -68765,7 +68834,8 @@ typst/call/math-call-2d-repr-structure
         (math
           (formula
             (call
-              (ident))))
+              (ident)
+              (row))))
         (string))))
   (code
     (call
@@ -68777,6 +68847,7 @@ typst/call/math-call-2d-repr-structure
               (ident)
               (comment)
               (comment)
+              (row)
               (comment)
               (comment))))
         (string))))
@@ -69138,36 +69209,44 @@ $ mat(
   (math
     (formula
       (call
-        (ident))))
+        (ident)
+        (row))))
   (comment)
   (math
     (formula
       (call
-        (ident))))
+        (ident)
+        (row))))
   (math
     (formula
       (call
         (ident)
-        (comment))))
-  (math
-    (formula
-      (call
-        (ident))))
-  (math
-    (formula
-      (call
-        (ident)
-        (comment))))
+        (comment)
+        (row))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row))))
+  (math
+    (formula
+      (call
+        (ident)
+        (comment)
+        (row))))
+  (math
+    (formula
+      (call
+        (ident)
+        (row
+          (formula
+            (number)))
+        (row
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -70448,45 +70527,52 @@ $mat() dot
       (ident)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
-      (ident)
-      (call
-        (ident)
-        (formula
-          (number)
-          (symbol)
-          (align)
-          (number))
-        (formula
-          (fraction
-            (number)
+        (row
+          (formula
             (number)))
-        (formula
-          (align)
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))))
+      (ident)
+      (call
+        (ident)
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))
+      (ident)
+      (call
+        (ident)
+        (row
+          (formula
+            (number)
+            (symbol)
+            (align)
+            (number))
+          (formula
+            (fraction
+              (number)
+              (number))))
+        (row
+          (formula
+            (align)
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -70510,46 +70596,50 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (shorthand))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number)))
+        (row
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (shorthand))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -70572,33 +70662,36 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (group
-              (formula
-                (letter)
-                (linebreak)
-                (letter))))
-          (letter))
-        (formula
-          (attach
-            (letter)
-            (group
-              (formula
-                (fraction
-                  (number)
-                  (number))))))
-        (formula
-          (ident))
-        (formula
-          (ident)))))
+        (row
+          (formula
+            (letter))
+          (formula
+            (attach
+              (letter)
+              (number))))
+        (row
+          (formula
+            (attach
+              (ident)
+              (group
+                (formula
+                  (letter)
+                  (linebreak)
+                  (letter))))
+            (letter))
+          (formula
+            (attach
+              (letter)
+              (group
+                (formula
+                  (fraction
+                    (number)
+                    (number)))))))
+        (row
+          (formula
+            (ident))
+          (formula
+            (ident))))))
   (parbreak))
 
 ====================|||
@@ -70629,14 +70722,16 @@ $ a + mat(delim: #none, 1, 2; 3, 4) + b $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (letter)
@@ -70648,14 +70743,16 @@ $ a + mat(delim: #none, 1, 2; 3, 4) + b $
           (formula
             (code
               (none))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))
       (symbol)
       (letter)))
   (parbreak))
@@ -70721,10 +70818,11 @@ typst/mat/math-mat-delim-direct
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -70745,10 +70843,12 @@ typst/mat/math-mat-delim-direct
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -70757,14 +70857,16 @@ typst/mat/math-mat-delim-direct
           (formula
             (call
               (ident)
-              (formula
-                (number))
+              (row
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
                   (string)))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))))))
         (math
           (formula
             (call
@@ -70773,26 +70875,30 @@ typst/mat/math-mat-delim-direct
                 (ident)
                 (formula
                   (string)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
                   (string)))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
@@ -70801,26 +70907,30 @@ typst/mat/math-mat-delim-direct
                 (ident)
                 (formula
                   (string)))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number)))))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))))))
         (math
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -70929,57 +71039,61 @@ $ mat(..#range(1, 5) ; 1, ..#range(2, 5))
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number))))))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number))))))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (symbol)
-          (symbol)
-          (code
-            (call
-              (ident)
-              (group
-                (number)
-                (number)))))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number))))))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (code
+              (call
+                (ident)
+                (group
+                  (number)
+                  (number)))))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -71029,10 +71143,11 @@ $ mat(..nums) mat(..nums;) \
             (string))))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (ident)))
         (tagged
           (ident)
           (formula
@@ -71047,17 +71162,20 @@ $ mat(..nums) mat(..nums;) \
           (ident)))
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident)))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (ident))))
       (linebreak)
       (call
         (ident)
-        (formula
-          (symbol)
-          (symbol)
-          (ident)))
+        (row
+          (formula
+            (symbol)
+            (symbol)
+            (ident)))
+        (row))
       (call
         (ident)
         (formula
@@ -71138,14 +71256,16 @@ $ mat(1, 2; 3, 4) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -71180,52 +71300,58 @@ $ mat(column-gap: #1em, 1, 2; 3, 4)
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident)
-          (symbol)
-          (ident)
-          (symbol)
-          (code
-            (number
-              (unit))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))
+        (row
+          (formula
+            (ident)
+            (symbol)
+            (ident)
+            (symbol)
+            (code
+              (number
+                (unit))))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))
       (call
         (ident)
-        (formula
-          (ident)
-          (symbol)
-          (ident)
-          (symbol)
-          (code
-            (number
-              (unit))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (ident)
+            (symbol)
+            (ident)
+            (symbol)
+            (code
+              (number
+                (unit))))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -71267,22 +71393,24 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71292,22 +71420,24 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71319,24 +71449,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71349,24 +71482,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71380,24 +71516,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71413,24 +71552,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71448,24 +71590,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71484,24 +71629,27 @@ typst/mat/math-mat-augment
           (formula
             (call
               (ident)
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
-              (formula
-                (number))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
+              (row
+                (formula
+                  (number))
+                (formula
+                  (number))
+                (formula
+                  (number)))
               (tagged
                 (ident)
                 (formula
@@ -71563,30 +71711,33 @@ $ mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (code
     (set
@@ -71602,30 +71753,33 @@ $ mat(1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 1) $
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (code
     (set
@@ -71655,18 +71809,20 @@ $ mat(1, 0, 0; 0, 1, 1; augment: #3) $,
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
         (tagged
           (ident)
           (formula
@@ -71691,27 +71847,30 @@ $ mat(-1, 1, 1; 1, -1, 1; 1, 1, -1; align: #right) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
+        (row
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number)))
         (tagged
           (ident)
           (formula
@@ -71721,27 +71880,30 @@ $ mat(-1, 1, 1; 1, -1, 1; 1, 1, -1; align: #right) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
+        (row
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number)))
         (tagged
           (ident)
           (formula
@@ -71751,27 +71913,30 @@ $ mat(-1, 1, 1; 1, -1, 1; 1, 1, -1; align: #right) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
+        (row
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number)))
         (tagged
           (ident)
           (formula
@@ -71799,24 +71964,27 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string))
-        (formula
-          (string)
-          (align)
-          (string)
-          (align)
-          (string)))))
+        (row
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string)))
+        (row
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string)))
+        (row
+          (formula
+            (string)
+            (align)
+            (string)
+            (align)
+            (string))))))
   (parbreak))
 
 ====================|||
@@ -71839,24 +72007,27 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string))
-        (formula
-          (string)))))
+        (row
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string)))
+        (row
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string)))
+        (row
+          (formula
+            (string))
+          (formula
+            (string))
+          (formula
+            (string))))))
   (parbreak))
 
 ====================|||
@@ -71879,33 +72050,36 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string))
-        (formula
-          (align)
-          (string)))))
+        (row
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string)))
+        (row
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string)))
+        (row
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))
+          (formula
+            (align)
+            (string))))))
   (parbreak))
 
 ====================|||
@@ -71928,33 +72102,36 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align))
-        (formula
-          (string)
-          (align)))))
+        (row
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align)))
+        (row
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align)))
+        (row
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))
+          (formula
+            (string)
+            (align))))))
   (parbreak))
 
 ====================|||
@@ -72106,82 +72283,90 @@ $ mat(stop &a+b&stop,c;...stop stop&d&...stop stop, e) $
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (letter))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (align)
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (letter)))
+        (row
+          (formula
+            (align)
+            (letter))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (letter)
-          (symbol)
-          (letter)
-          (align))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (letter)
-          (align))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (align)
+            (letter)
+            (symbol)
+            (letter)
+            (align))
+          (formula
+            (letter)))
+        (row
+          (formula
+            (align)
+            (letter)
+            (align))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (align)
-          (align)
-          (letter)
-          (symbol)
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (align)
-          (align)
-          (align)
-          (letter))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (align)
+            (align)
+            (align)
+            (letter)
+            (symbol)
+            (letter))
+          (formula
+            (letter)))
+        (row
+          (formula
+            (align)
+            (align)
+            (align)
+            (letter))
+          (formula
+            (letter))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (ident)
-          (align)
-          (letter)
-          (symbol)
-          (letter)
-          (align)
-          (ident))
-        (formula
-          (letter))
-        (formula
-          (shorthand)
-          (ident)
-          (ident)
-          (align)
-          (letter)
-          (align)
-          (shorthand)
-          (ident)
-          (ident))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (ident)
+            (align)
+            (letter)
+            (symbol)
+            (letter)
+            (align)
+            (ident))
+          (formula
+            (letter)))
+        (row
+          (formula
+            (shorthand)
+            (ident)
+            (ident)
+            (align)
+            (letter)
+            (align)
+            (shorthand)
+            (ident)
+            (ident))
+          (formula
+            (letter))))))
   (parbreak))
 
 ====================|||
@@ -72203,117 +72388,129 @@ $ mat(&-1, &1, &1; 1, -1, 1; 1, 1, -1) $
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number)))))
+        (row
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (symbol)
-          (number)
-          (align)))))
+        (row
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align)))
+        (row
+          (formula
+            (number)
+            (align))
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align)))
+        (row
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (symbol)
+            (number)
+            (align))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number)
-          (align))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number)))))
+        (row
+          (formula
+            (symbol)
+            (number)
+            (align))
+          (formula
+            (number)
+            (align))
+          (formula
+            (number)
+            (align)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))))))
   (math
     (formula
       (call
         (ident)
-        (formula
-          (align)
-          (symbol)
-          (number))
-        (formula
-          (align)
-          (number))
-        (formula
-          (align)
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (symbol)
-          (number)))))
+        (row
+          (formula
+            (align)
+            (symbol)
+            (number))
+          (formula
+            (align)
+            (number))
+          (formula
+            (align)
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
+            (symbol)
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -72334,18 +72531,20 @@ $ mat(1, 2; 3, 4, delim: "[") $,
     (formula
       (call
         (ident)
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (tagged
-          (ident)
+        (row
           (formula
-            (string))))))
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))
+          (tagged
+            (ident)
+            (formula
+              (string)))))))
   (text)
   (parbreak))
 
@@ -72386,13 +72585,14 @@ $ mat(#1, #(foo: "bar")) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)
-          (letter))
-        (formula
-          (ident)))))
+        (row
+          (formula
+            (letter))
+          (formula
+            (letter)
+            (letter))
+          (formula
+            (ident))))))
   (math
     (formula
       (call
@@ -72516,14 +72716,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (formula
             (code
               (none))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72533,14 +72735,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72549,14 +72753,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72567,14 +72773,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72584,14 +72792,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72600,14 +72810,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72618,14 +72830,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72635,14 +72849,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72655,14 +72871,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
                 (ident)
                 (ident))
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72672,14 +72890,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72688,14 +72908,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72706,14 +72928,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72723,14 +72947,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72739,14 +72965,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72757,14 +72985,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72774,14 +73004,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72794,14 +73026,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
                 (ident)
                 (ident))
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72811,14 +73045,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72829,14 +73065,16 @@ $ mat(delim: angle.l, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -72873,14 +73111,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72889,14 +73129,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72907,14 +73149,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72924,14 +73168,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72940,14 +73186,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72958,14 +73206,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -72975,14 +73225,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -72995,14 +73247,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
                 (ident)
                 (ident))
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -73012,14 +73266,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -73028,14 +73284,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (escape)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -73046,14 +73304,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak)
   (math
     (formula
@@ -73063,14 +73323,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
           (ident)
           (formula
             (string)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -73081,14 +73343,16 @@ $ mat(delim: angle.r, 1, 2; 3, 4) $
             (field
               (ident)
               (ident))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -73113,14 +73377,16 @@ $ mat(delim: #(sym.angle.r, sym.bracket.double.r), 1, 2; 3, 4) $
               (group
                 (none)
                 (string)))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (math
     (formula
       (call
@@ -73142,14 +73408,16 @@ $ mat(delim: #(sym.angle.r, sym.bracket.double.r), 1, 2; 3, 4) $
                       (ident))
                     (ident))
                   (ident))))))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (number)))))
+        (row
+          (formula
+            (number))
+          (formula
+            (number)))
+        (row
+          (formula
+            (number))
+          (formula
+            (number))))))
   (parbreak))
 
 ====================|||
@@ -73170,12 +73438,15 @@ $ mat(a; b; c) mat(a \ b \ c) $
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))))
       (call
         (ident)
         (formula
@@ -73218,145 +73489,163 @@ $ mat(
     (formula
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (row
+          (formula
+            (letter))
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))
+          (formula
+            (letter))))
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))))))
   (parbreak)
   (math
     (formula
       (letter)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))))
       (symbol)
       (letter)
       (call
         (ident)
-        (formula
-          (letter))
-        (formula
-          (letter)))
+        (row
+          (formula
+            (letter)))
+        (row
+          (formula
+            (letter))))
       (symbol)
       (call
         (ident)
-        (formula
-          (letter)
-          (letter)
-          (symbol)
-          (letter)
-          (letter))
-        (formula
-          (letter)
-          (letter)
-          (symbol)
-          (letter)
-          (letter)))))
+        (row
+          (formula
+            (letter)
+            (letter)
+            (symbol)
+            (letter)
+            (letter)))
+        (row
+          (formula
+            (letter)
+            (letter)
+            (symbol)
+            (letter)
+            (letter))))))
   (parbreak)
   (math
     (formula
       (call
         (ident)
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (number))
-        (formula
-          (number))
-        (formula
-          (ident))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (number))
-        (formula
-          (ident))
-        (formula
-          (number))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (symbol)
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (ident)
-            (number)))
-        (formula
-          (ident))
-        (formula
-          (field
-            (ident)
+        (row
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (number))
+          (formula
+            (number))
+          (formula
             (ident)))
-        (formula
-          (field
-            (ident)
+        (row
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (number))
+          (formula
             (ident)))
-        (formula
-          (field
-            (ident)
+        (row
+          (formula
+            (number))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
+            (symbol)
+            (attach
+              (letter)
+              (number)))
+          (formula
+            (attach
+              (ident)
+              (number)))
+          (formula
             (ident)))
-        (formula
-          (field
-            (ident)
-            (ident)))
-        (formula
-          (field
-            (ident)
-            (ident))))
+        (row
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))
+          (formula
+            (field
+              (ident)
+              (ident)))))
       (call
         (ident)
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (attach
-            (letter)
-            (number)))
-        (formula
-          (field
-            (ident)
-            (ident)))))))
+        (row
+          (formula
+            (attach
+              (letter)
+              (number))))
+        (row
+          (formula
+            (attach
+              (letter)
+              (number))))
+        (row
+          (formula
+            (attach
+              (letter)
+              (number))))
+        (row
+          (formula
+            (field
+              (ident)
+              (ident))))))))
 
 ====================|||
 typst/delimited/math-lr-matching

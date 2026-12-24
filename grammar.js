@@ -18,6 +18,14 @@ function inside($) {
   return repeat(choice($._content_lb, $._line_content));
 }
 
+// one segment of the arguments of a math call: named arguments ahead of the first positional one belong to the call,
+// not to a row.
+function mathSegment($, list) {
+  const tagged = alias($._math_tagged, $.tagged);
+  const tail = choice(list, tagged);
+  return choice(seq(repeat1(seq(tagged, ",")), optional(tail)), tail);
+}
+
 module.exports = grammar({
   name: "typst",
   extras: ($) => [$.comment, $._sp, $._lb],
@@ -223,11 +231,22 @@ module.exports = grammar({
           field("item", $._math_item),
           $._immediate_math_call,
           alias($._math_token_lpar, "("),
-          repeat(seq(choice(alias($._math_tagged, $.tagged), optional($.formula)), choice(",", ";"))),
-          choice(alias($._math_tagged, $.tagged), optional($.formula)),
+          // With a ";" the positional arguments between separators are the rows of an array.
+          choice(
+            optional(mathSegment($, $._math_list)),
+            seq(
+              repeat1(seq(optional(mathSegment($, alias($._math_list, $.row))), ";")),
+              optional(mathSegment($, alias($._math_list, $.row))),
+            ),
+          ),
           alias($._math_token_rpar, ")"),
         ),
       ),
+    // Positional arguments, starting with one that is not named.
+    _math_list: ($) => {
+      const rest = repeat1(seq(",", optional(choice(alias($._math_tagged, $.tagged), $.formula))));
+      return choice(seq($.formula, optional(rest)), rest);
+    },
     _math_tag: ($) => prec(9, choice(alias($._token_math_ident, $.ident), alias($._token_math_letter, $.ident))),
     _math_tagged: ($) => prec(9, seq(field("field", $._math_tag), $._math_token_colon, $.formula)),
     _math_apply: ($) =>

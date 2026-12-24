@@ -3424,14 +3424,16 @@ $lim(1, 3; 5, 9)$
 		(formula
 			(call
 				item: (ident)
-				(formula
-					(number))
-				(formula
-					(number))
-				(formula
-					(number))
-				(formula
-					(number))))))
+				(row
+					(formula
+						(number))
+					(formula
+						(number)))
+				(row
+					(formula
+						(number))
+					(formula
+						(number)))))))
 
 
 =====================|||

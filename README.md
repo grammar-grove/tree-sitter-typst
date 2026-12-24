@@ -18,13 +18,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- A raw block fenced with more than 255 backticks is not recognized: the fence length is kept in one byte of scanner
-  state.
-- Heading levels beyond 250 are all treated as level 250, for the same reason.
-- Tree-sitter limits scanner state to 1024 bytes. Several hundred nested blocks or lists exceed it; the state is then
-  dropped and the rest of the document may parse wrongly.
-- Rows of a math call such as `mat(1, 2; 3, 4)` are not grouped into nodes: the arguments are siblings, separated by
-  anonymous `,` and `;` tokens.
+- Nesting is limited: the parser keeps one entry per open block, markup delimiter, heading level and list indentation in
+  Tree-sitter's 1024-byte scanner state, at most 1024 of each. Deeper input is a parse error.
 
 ## Develop
 
@@ -43,4 +38,6 @@ pins commits by SHA.
 
 ## License
 
-[MIT](LICENSE), with the upstream authors' copyright retained.
+[MIT](LICENSE), with the upstream authors' copyright retained. The inputs in `test/corpus/typst.scm` come from the test
+suite of [Typst](https://github.com/typst/typst) and remain under the [Apache License 2.0](test/LICENSE-APACHE); see
+[test/NOTICE](test/NOTICE).
