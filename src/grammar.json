@@ -579,17 +579,45 @@
           "name": "_barrier"
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_markup"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "title"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC_DYNAMIC",
+              "value": 1,
+              "content": {
+                "type": "SYMBOL",
+                "name": "label"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
           "name": "_termination"
         }
       ]
+    },
+    "title": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_markup"
+      }
     },
     "strong": {
       "type": "SEQ",
@@ -2189,6 +2217,10 @@
               {
                 "type": "SYMBOL",
                 "name": "escape"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_string_space_escape"
               }
             ]
           }
@@ -2202,6 +2234,22 @@
           "name": "_immediate"
         }
       ]
+    },
+    "_string_space_escape": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "type": "PATTERN",
+            "value": "([\\f\\n\\t\\v\\x20\\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]|\\r\\n?)"
+          }
+        ]
+      }
     },
     "tagged": {
       "type": "PREC_LEFT",
@@ -3481,6 +3529,13 @@
     [
       "_math_attach_sup",
       "_math_attach_sub"
+    ],
+    [
+      "title"
+    ],
+    [
+      "_markup",
+      "heading"
     ]
   ],
   "precedences": [],

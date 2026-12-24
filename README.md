@@ -16,6 +16,16 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Known limitations
+
+- A raw block fenced with more than 255 backticks is not recognized: the fence length is kept in one byte of scanner
+  state.
+- Heading levels beyond 250 are all treated as level 250, for the same reason.
+- Tree-sitter limits scanner state to 1024 bytes. Several hundred nested blocks or lists exceed it; the state is then
+  dropped and the rest of the document may parse wrongly.
+- Rows of a math call such as `mat(1, 2; 3, 4)` are not grouped into nodes: the arguments are siblings, separated by
+  anonymous `,` and `;` tokens.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:

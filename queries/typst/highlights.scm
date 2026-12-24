@@ -1,9 +1,14 @@
+; Later patterns take precedence, so the general captures come first.
+(ident) @variable
+["(" ")" "{" "}"] @punctuation.bracket
+["," ";" ".." ":" "sep"] @punctuation.delimiter
+
+(field field: (ident) @tag)
 (call
   item: (ident) @function)
 (call
   item: (field field: (ident) @function.method))
 (tagged field: (ident) @tag)
-(field field: (ident) @tag)
 (comment) @comment
 
 ; CONTROL
@@ -48,7 +53,6 @@
 (bool) @constant.builtin.boolean
 (none) @constant.builtin
 (auto) @constant.builtin
-(ident) @variable
 
 ; MARKUP
 (item "-" @markup.list)
@@ -74,7 +78,5 @@
 "end" @operator
 
 (escape) @constant.character.escape
-["(" ")" "{" "}"] @punctuation.bracket
-["," ";" ".." ":" "sep"] @punctuation.delimiter
 "assign" @punctuation
 (field "." @punctuation)

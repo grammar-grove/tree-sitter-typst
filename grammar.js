@@ -84,7 +84,7 @@ module.exports = grammar({
 
     $._recovery,
   ],
-  conflicts: ($) => [[$._math_attach_sup, $._math_attach_sub]],
+  conflicts: ($) => [[$._math_attach_sup, $._math_attach_sub], [$.title], [$._markup, $.heading]],
   rules: {
     source_file: ($) => content($),
 
@@ -149,9 +149,12 @@ module.exports = grammar({
           alias($._token_head_p, "======"),
         ),
         $._barrier,
-        repeat($._markup),
+        optional($.title),
+        // A trailing label names the heading and is not part of its title.
+        optional(prec.dynamic(1, $.label)),
         $._termination,
       ),
+    title: ($) => repeat1($._markup),
     strong: ($) => seq(alias($._token_strong, "*"), inside($), alias($._termination, "*")),
     emph: ($) => seq(alias($._token_emph, "_"), inside($), alias($._termination, "_")),
     raw_blck: ($) =>
@@ -396,7 +399,9 @@ module.exports = grammar({
           optional(seq($.unit, $._immediate)),
         ),
       ),
-    string: ($) => seq('"', repeat(choice($._token_string_blob, $.escape)), '"', $._immediate),
+    string: ($) => seq('"', repeat(choice($._token_string_blob, $.escape, $._string_space_escape)), '"', $._immediate),
+    // A backslash before blank space stands for itself in a string.
+    _string_space_escape: ($) => token(seq("\\", WS)),
     tagged: ($) => prec.left(1, seq(field("field", $._expr), ":", $._expr)),
     context: ($) => prec.left(2, seq("context", $._expr)),
     elude: ($) => prec.left(3, seq("..", optional($._expr))),

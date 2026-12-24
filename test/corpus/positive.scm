@@ -1679,7 +1679,7 @@ Hey
 (source_file
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content
 			(text))))
 
@@ -1694,7 +1694,7 @@ Hey
 (source_file
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content
 			(text))))
 
@@ -1709,8 +1709,8 @@ World
 (source_file
 	(section
 		(heading
-			(text)
-			(linebreak))
+			(title (text)
+			(linebreak)))
 		(content
 			(text))))
 
@@ -1727,9 +1727,9 @@ _
 	(emph
 		(section
 			(heading
-				(text)
+				(title (text)
 				(emph
-					(text)))
+					(text))))
 			(content))))
 
 
@@ -1980,7 +1980,7 @@ positive/134
 			pattern: (ident)))
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content)))
 
 
@@ -2181,7 +2181,7 @@ positive/148
 		(content
 			(section
 				(heading
-					(text))
+					(title (text)))
 				(content)))))
 
 
@@ -3184,7 +3184,7 @@ positive/218
 			(ident))
 		(section
 			(heading
-				(text))
+				(title (text)))
 			(content))))
 
 
@@ -3238,7 +3238,7 @@ positive/222
 	(comment)
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content)))
 
 
@@ -4469,15 +4469,15 @@ positive/292
 (source_file
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content
 			(section
 				(heading
-					(text))
+					(title (text)))
 				(content
 					(section
 						(heading
-							(text))
+							(title (text)))
 						(content)))))))
 
 
@@ -5213,7 +5213,7 @@ positive/336
 	(comment)
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content)))
 
 
@@ -6184,7 +6184,7 @@ positive/398
 (source_file
 	(section
 		(heading
-			(text))
+			(title (text)))
 		(content))
 	(text))
 
@@ -6199,8 +6199,8 @@ a]
 (source_file
 	(section
 		(heading
-			(text)
-			(text))
+			(title (text)
+			(text)))
 		(content
 			(text)))
 	(text))

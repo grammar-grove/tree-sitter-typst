@@ -84,6 +84,8 @@ enum container {
 	// the distance to the original value correspond to the level of the section
 };
 
+#define MAX_HEADING_LEVEL (UINT8_MAX - CONTAINER_SECTION)
+
 // when a container ends
 enum termination {
 	// not the end
@@ -112,7 +114,6 @@ static bool is_sp(uint32_t c) {
 	return (
 		c == ' ' ||
 		c == '\t' ||
-		c == 0x20 ||
 		c == 0x1680 ||
 		(c >= 0x2000 && c <= 0x200a) ||
 		c == 0x202f ||
@@ -479,9 +480,10 @@ static bool parse_comment(struct scanner* self, TSLexer* lexer) {
 	}
 	return false;
 }
-static bool parse_space(struct scanner* self, TSLexer* lexer) {
-	lex_advance_if(is_sp(lex_next));
-	while (is_sp(lex_next)) {
+static bool parse_space(struct scanner* self, TSLexer* lexer, bool markup) {
+	// Outside markup a no-break space is blank space; in markup it is text. ~keep
+	lex_advance_if(is_sp(lex_next) || (!markup && lex_next == 0xa0));
+	while (is_sp(lex_next) || (!markup && lex_next == 0xa0)) {
 		lex_advance();
 	}
 	self->immediate = false;
@@ -602,6 +604,9 @@ bool tree_sitter_typst_external_scanner_scan(
 		lex_advance_if(lex_next == '`');
 		uint8_t level = 3;
 		while (lex_next == '`') {
+			if (level == UINT8_MAX) {
+				return false;
+			}
 			lex_advance();
 			level += 1;
 		}
@@ -640,7 +645,8 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_URL]) {
 		self->worker.len = 0;
 		enum { BRACK, PAREN, };
-		for (; true; lexer->advance(lexer, false)) {
+		// Trailing punctuation belongs to the surrounding prose, so the token only ends after other characters. ~keep
+		while (true) {
 			uint32_t c = lex_next;
 			size_t len = self->worker.len;
 			if (
@@ -681,7 +687,12 @@ bool tree_sitter_typst_external_scanner_scan(
 				vec_u32_pop(&self->worker);
 			}
 			else {
-				lex_accept(TOKEN_URL);
+				lexer->result_symbol = TOKEN_URL;
+				return true;
+			}
+			lex_advance();
+			if (c != '!' && c != ',' && c != '.' && c != ':' && c != ';' && c != '?' && c != '\'') {
+				lexer->mark_end(lexer);
 			}
 		}
 	}
@@ -736,7 +747,7 @@ bool tree_sitter_typst_external_scanner_scan(
 			}
 		}
 		if (valid_symbols[TOKEN_ELSE]) {
-			if (parse_space(self, lexer)) {
+			if (parse_space(self, lexer, valid_symbols[TOKEN_ANTI_MARKUP])) {
 				return true;
 			}
 			if (parse_comment(self, lexer)) {
@@ -795,7 +806,7 @@ bool tree_sitter_typst_external_scanner_scan(
 	}
 
 	// SPACE
-	if (parse_space(self, lexer)) {
+	if (parse_space(self, lexer, valid_symbols[TOKEN_ANTI_MARKUP])) {
 		return true;
 	}
 
@@ -957,7 +968,8 @@ bool tree_sitter_typst_external_scanner_scan(
 					return true;
 				}
 			}
-			self->heading_level = count;
+			// Each section container is serialized as one byte. ~keep
+			self->heading_level = count > MAX_HEADING_LEVEL ? MAX_HEADING_LEVEL : count;
 			self->line_start = false;
 			switch (count) {
 				case 1: lex_accept(TOKEN_HEAD_1);
@@ -1076,12 +1088,7 @@ bool tree_sitter_typst_external_scanner_scan(
 			lex_advance();
 			if (lex_next != 'e') return true;
 			lex_advance();
-			if (
-				lex_next == '[' ||
-				lex_next == '{' ||
-				lex_next == '/' ||
-				is_sp(lex_next)
-			) {
+			if (!is_id_continue(lex_next) && lex_next != '-') {
 				lex_accept(TOKEN_ELSE);
 			}
 			return true;
@@ -1091,12 +1098,7 @@ bool tree_sitter_typst_external_scanner_scan(
 			lex_advance_if(lex_next == 'l');
 			lex_advance_if(lex_next == 's');
 			lex_advance_if(lex_next == 'e');
-			if (
-				lex_next == '[' ||
-				lex_next == '{' ||
-				lex_next == '/' ||
-				is_sp(lex_next)
-			) {
+			if (!is_id_continue(lex_next) && lex_next != '-') {
 				lex_accept(TOKEN_ELSE);
 			}
 			return false;

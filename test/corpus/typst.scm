@@ -2857,11 +2857,11 @@ A
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -2883,22 +2883,22 @@ A
                     (bool))))))
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (parbreak)
       (text)
       (parbreak)
       (section
         (heading
-          (text))
+          (title (text)))
         (content))
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (parbreak))))))))
 
@@ -2924,7 +2924,7 @@ typst/outline/outline-styled-text
   (parbreak)
   (section
     (heading
-      (code
+      (title (code
         (call
           (call
             (ident)
@@ -2932,7 +2932,7 @@ typst/outline/outline-styled-text
               (ident)))
           (content
             (text))))
-      (text))
+      (text)))
     (content
       (parbreak))))
 
@@ -2975,7 +2975,7 @@ typst/outline/outline-bookmark
             (bool))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -3091,23 +3091,23 @@ typst/outline/outline-indent-numbering
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content))
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (section
                 (heading
-                  (text))
+                  (title (text)))
                 (content
                   (parbreak))))))))))
 
@@ -3183,11 +3183,11 @@ typst/outline/outline-indent-no-numbering
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak))))))
 
@@ -3220,7 +3220,7 @@ typst/outline/outline-indent-bad-type
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -3300,27 +3300,27 @@ typst/outline/outline-first-line-indent
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content))
       (section
         (heading
-          (text))
+          (title (text)))
         (content))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak))))))
 
@@ -3439,27 +3439,27 @@ typst/outline/outline-entry
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content))
       (section
         (heading
-          (text))
+          (title (text)))
         (content))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak))))))
 
@@ -3671,23 +3671,23 @@ typst/outline/outline-entry-complex
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak)
           (code
@@ -3705,15 +3705,15 @@ typst/outline/outline-entry-complex
           (parbreak)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (parbreak))))))))
 
@@ -3837,11 +3837,11 @@ typst/outline/issue-4476-rtl-title-ending-in-ltr-text
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -3882,11 +3882,11 @@ typst/outline/issue-5176-cjk-title
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content)))
 
 ====================|||
@@ -5706,7 +5706,7 @@ typst/document/issue-4065-document-context
       (none)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -5849,6 +5849,7 @@ Nohttp\://comment
       (ident)
       (ident)))
   (url)
+  (text)
   (linebreak)
   (text)
   (url)
@@ -6202,7 +6203,7 @@ See also @arrgh #cite(<distress>, supplement: [p.~22]), @arrgh[p.~4], and @distr
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (ref)
@@ -6353,7 +6354,7 @@ Now we have multiple bibliographies containing @glacier-melt @keshav2007read
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (ref)
@@ -6543,11 +6544,11 @@ typst/bibliography/issue-4618-bibliography-set-heading-level
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (ref)
           (parbreak)
@@ -7427,7 +7428,7 @@ starts a paragraph, also with indent.
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (item
         (text))
@@ -7463,7 +7464,7 @@ starts a paragraph, also with indent.
       (parbreak)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak)
@@ -8161,7 +8162,7 @@ typst/cite/issue-785-cite-locate
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (code
@@ -8982,7 +8983,7 @@ typst/quote/quote-nesting
             (string))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -9030,7 +9031,7 @@ typst/quote/quote-nesting
                 (string))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -9077,7 +9078,7 @@ typst/quote/quote-nesting
                 (bool))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -9183,7 +9184,7 @@ As seen in @intro, we proceed.
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (text)
@@ -9192,7 +9193,7 @@ As seen in @intro, we proceed.
       (parbreak)
       (section
         (heading
-          (text)
+          (title (text))
           (label))
         (content
           (text)
@@ -9231,12 +9232,12 @@ typst/ref/ref-label-duplicate
 (source_file
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -9307,7 +9308,7 @@ $ A = 1 $ <eq2>
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -9419,7 +9420,7 @@ typst/ref/ref-ambiguous
   (comment)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -9495,7 +9496,7 @@ Text seen on #ref(<text>, form: "page", supplement: "Page").
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (text)
@@ -9551,7 +9552,7 @@ typst/ref/ref-form-page-unambiguous
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -9652,21 +9653,21 @@ typst/heading/heading-basic
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (parbreak)
               (comment)
               (section
                 (heading
-                  (text))
+                  (title (text)))
                 (content
                   (parbreak))))))))))
 
@@ -9697,13 +9698,13 @@ No = heading
   (comment)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (code
         (call
@@ -9711,7 +9712,7 @@ No = heading
           (content
             (section
               (heading
-                (text))
+                (title (text)))
               (content)))))
       (parbreak)
       (comment)
@@ -9744,16 +9745,16 @@ multiline.
   (parbreak)
   (section
     (heading
-      (code
+      (title (code
         (content
           (text)
           (text)
-          (text))))
+          (text)))))
     (content
       (parbreak)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -9840,7 +9841,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))))
   (code
     (call
@@ -9853,7 +9854,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment))
             (content))))))
   (code
@@ -9867,7 +9868,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (label))
             (content))))))
   (code
@@ -9881,7 +9882,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment)
               (label))
             (content))))))
@@ -9904,7 +9905,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))))
   (code
     (call
@@ -9922,7 +9923,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment))
             (content))))))
   (code
@@ -9941,7 +9942,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (label))
             (content))))))
   (parbreak)
@@ -9964,7 +9965,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment))
             (content))))))
   (code
@@ -9985,7 +9986,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (label))
             (content))))))
   (code
@@ -10004,7 +10005,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment)
               (label))
             (content))))))
@@ -10024,7 +10025,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment)
               (label))
             (content))))))
@@ -10051,7 +10052,7 @@ typst/heading/heading-trailing-whitespace
         (content
           (section
             (heading
-              (text)
+              (title (text))
               (comment)
               (label))
             (content))))))
@@ -10080,12 +10081,12 @@ comment spans lines
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (content
         (section
           (heading
-            (text))
+            (title (text)))
           (content)))))
   (code
     (call
@@ -10094,14 +10095,14 @@ comment spans lines
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (content
         (section
           (heading
             (comment)
             (comment)
-            (text))
+            (title (text)))
           (content)))))
   (code
     (call
@@ -10110,13 +10111,13 @@ comment spans lines
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content))))
       (content
         (section
           (heading
             (comment)
-            (text))
+            (title (text)))
           (content)))))
   (parbreak))
 
@@ -10171,11 +10172,11 @@ typst/heading/heading-show-where
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (code
             (call
@@ -10237,7 +10238,7 @@ typst/heading/heading-offset
             (ident))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak)
       (code
@@ -10267,7 +10268,7 @@ typst/heading/heading-offset
       (parbreak)
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak)
           (code
@@ -10280,11 +10281,11 @@ typst/heading/heading-offset
                     (number))))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak))))))
 
@@ -10370,7 +10371,7 @@ Cannot be used as @intro
 (source_file
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -10414,37 +10415,37 @@ typst/heading/heading-html-basic
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (section
                 (heading
-                  (text))
+                  (title (text)))
                 (content
                   (section
                     (heading
-                      (text))
+                      (title (text)))
                     (content
                       (comment)
                       (comment)
                       (comment)
                       (section
                         (heading
-                          (text))
+                          (title (text)))
                         (content
                           (comment)
                           (comment)
                           (comment)
                           (section
                             (heading
-                              (text))
+                              (title (text)))
                             (content)))))))))))))))
 
 ====================|||
@@ -34952,16 +34953,16 @@ typst/smartquote/issue-3662-pdf-smartquotes
   (comment)
   (section
     (heading
-      (text)
+      (title (text)
       (quote)
       (text)
       (quote)
       (text)
-      (quote))
+      (quote)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak)
       (code
@@ -34974,25 +34975,25 @@ typst/smartquote/issue-3662-pdf-smartquotes
                 (bool))))))))
   (section
     (heading
-      (text)
+      (title (text)
       (quote)
       (text)
       (quote)
       (text)
-      (quote))
+      (quote)))
     (content))
   (section
     (heading
-      (text)
+      (title (text)
       (quote)
       (text)
       (quote)
       (text)
-      (quote))
+      (quote)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -35025,7 +35026,7 @@ typst/smartquote/issue-1041-smartquotes-in-outline
   (parbreak)
   (section
     (heading
-      (quote)
+      (title (quote)
       (text)
       (quote)
       (quote)
@@ -35036,7 +35037,7 @@ typst/smartquote/issue-1041-smartquotes-in-outline
       (quote)
       (quote)
       (text)
-      (quote))
+      (quote)))
     (content
       (parbreak))))
 
@@ -42182,9 +42183,9 @@ typst/blocks/right-bracket-nesting
   (text)
   (section
     (heading
+      (title (text)
       (text)
-      (text)
-      (text))
+      (text)))
     (content))
   (text)
   (item
@@ -60618,7 +60619,6 @@ $ lim_(n->oo \ n "grows") sum_(k=0 \ k in NN)^n k $
             (symbol)
             (number)
             (linebreak)
-            (symbol)
             (letter)
             (ident)
             (ident)))
@@ -81712,12 +81712,12 @@ typst/context/context-in-show-rule
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak))))
@@ -81776,11 +81776,11 @@ typst/context/context-in-show-rule-query
             (number))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (strong
         (text))
@@ -81843,7 +81843,7 @@ typst/context/context-delayed-warning
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (code
@@ -85161,7 +85161,7 @@ typst/content/content-field-missing
           (ident)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -85343,7 +85343,7 @@ typst/content/content-field-materialized-heading
           (ident)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -85714,7 +85714,7 @@ typst/content/content-label-has-method
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak))))
@@ -85757,7 +85757,7 @@ typst/content/content-label-field-access
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak))))
@@ -85815,7 +85815,7 @@ typst/content/content-label-fields-method
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak))))
@@ -92438,14 +92438,14 @@ The end.
   (parbreak)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (text)
       (parbreak)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -92795,8 +92795,8 @@ typst/label/label-multiple-ignored-warn
   (comment)
   (section
     (heading
-      (text)
-      (label)
+      (title (text)
+      (label))
       (label))
     (content
       (parbreak)
@@ -100169,7 +100169,7 @@ At Beta, it was #context {
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (code
@@ -100184,7 +100184,7 @@ At Beta, it was #context {
             (group))))
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak)
           (code
@@ -100197,7 +100197,7 @@ At Beta, it was #context {
                     (none))))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -101137,7 +101137,7 @@ typst/locate/locate-position
           (unit)))))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (code
@@ -101254,12 +101254,12 @@ typst/locate/locate-duplicate-label
 (source_file
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -101292,7 +101292,7 @@ typst/locate/locate-element-selector
           (unit)))))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (code
@@ -101350,12 +101350,12 @@ typst/locate/locate-element-selector-multiple-matches
 (source_file
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -101661,7 +101661,7 @@ typst/locate/issue-4029-locate-after-spacing
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (context
@@ -101729,7 +101729,7 @@ typst/locate/issue-4029-locate-after-pagebreak
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (context
@@ -101796,7 +101796,7 @@ Par
           (ident)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (context
@@ -101867,12 +101867,12 @@ Hi
   (text)
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -102184,7 +102184,7 @@ typst/query/query-running-header
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -102194,7 +102194,7 @@ typst/query/query-running-header
       (parbreak)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -102204,7 +102204,7 @@ typst/query/query-running-header
       (parbreak)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -102300,7 +102300,7 @@ typst/query/query-list-of-figures
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (context
@@ -102579,11 +102579,11 @@ typst/query/query-complex
 (source_file
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (code
             (call
@@ -102613,7 +102613,7 @@ typst/query/query-complex
                 (text))))))))
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (code
@@ -102657,7 +102657,7 @@ typst/query/query-complex
       (label)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -102673,7 +102673,7 @@ typst/query/query-complex
               (none)))))
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak)
           (code
@@ -103434,7 +103434,7 @@ typst/query/issue-3726-query-show-set
       (ident)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak)
       (code
@@ -103472,7 +103472,7 @@ typst/query/issue-3726-query-show-set
                       (unit)))))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak)
       (comment)
@@ -105789,7 +105789,7 @@ A #[= Heading] C
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content))))
   (text)
   (parbreak))
@@ -105818,7 +105818,7 @@ my heading?
   (text)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -105917,19 +105917,19 @@ Another text.
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak)
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (text)
           (parbreak)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -105973,7 +105973,7 @@ typst/show/show-in-show
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106048,7 +106048,7 @@ typst/show/show-selector-replace
         (text))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106075,7 +106075,7 @@ typst/show/show-unknown-field
           (ident)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106136,7 +106136,7 @@ typst/show/show-bad-replacement-type
       (number)))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106406,7 +106406,7 @@ typst/show/show-recursive-identity
         (ident))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106459,7 +106459,7 @@ typst/show/show-multiple-rules
     (text))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -106844,15 +106844,15 @@ typst/show/show-set-where-override
             (ident))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (parbreak))))))))
 
@@ -106901,19 +106901,19 @@ typst/show/show-selector-or-elements-with-set
             (ident))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (section
             (heading
-              (text))
+              (title (text)))
             (content
               (section
                 (heading
-                  (text))
+                  (title (text)))
                 (content
                   (parbreak))))))))))
 
@@ -107035,7 +107035,7 @@ typst/show/show-delayed-error
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (strong
         (text)))))
@@ -107669,11 +107669,11 @@ typst/show-set/show-set-same-element-and-order
             (ident))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak)
           (code
@@ -107725,11 +107725,11 @@ typst/show-set/show-set-same-element-and-order
                       (string)))))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (section
         (heading
-          (text))
+          (title (text)))
         (content
           (parbreak))))))
 
@@ -107776,7 +107776,7 @@ typst/show-set/show-set-same-element-matched-field
               (string)))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -107874,7 +107874,7 @@ typst/show-set/show-set-same-element-matching-interaction
             (ident))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -108005,7 +108005,7 @@ typst/show-set/show-function-set-on-it
           (ident)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content)))
 
 ====================|||
@@ -109198,7 +109198,7 @@ typst/spacing/issue-5244-consecutive-weak-space-heading
   (parbreak)
   (section
     (heading
-      (code
+      (title (code
         (call
           (ident)
           (group
@@ -109207,7 +109207,7 @@ typst/spacing/issue-5244-consecutive-weak-space-heading
             (tagged
               (ident)
               (bool)))))
-      (text))
+      (text)))
     (content
       (parbreak))))
 
@@ -114892,7 +114892,7 @@ typst/page/page-margin-inside-outside-override
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -115699,7 +115699,7 @@ Can not be used as #ref(<intro>, form: "page")
 (source_file
   (section
     (heading
-      (text)
+      (title (text))
       (label))
     (content
       (parbreak)
@@ -116066,7 +116066,7 @@ typst/page/page-marginal-style-show-rule
                   (unit)))))))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -116109,7 +116109,7 @@ typst/page/page-marginal-style-show-rule-with-set-page
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -116142,7 +116142,7 @@ B
   (text)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -116194,7 +116194,7 @@ typst/page/page-marginal-style-show-rule-with-pagebreak
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -116515,7 +116515,7 @@ Hi
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (code
@@ -116524,7 +116524,7 @@ Hi
           (group)))))
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (parbreak))))
 
@@ -119931,12 +119931,12 @@ Hallo
       (content
         (section
           (heading
-            (text))
+            (title (text)))
           (content
             (text)))
         (section
           (heading
-            (text))
+            (title (text)))
           (content
             (text))))))
   (parbreak))
@@ -125117,12 +125117,12 @@ typst/hide/issue-622-hide-meta-outline
                 (content
                   (section
                     (heading
-                      (text))
+                      (title (text)))
                     (content)))
                 (content
                   (section
                     (heading
-                      (text))
+                      (title (text)))
                     (content)))
                 (call
                   (ident)
@@ -125133,12 +125133,12 @@ typst/hide/issue-622-hide-meta-outline
                         (content
                           (section
                             (heading
-                              (text))
+                              (title (text)))
                             (content)))
                         (content
                           (section
                             (heading
-                              (text))
+                              (title (text)))
                             (content)))))))))))))))
 
 ====================|||
@@ -151461,7 +151461,7 @@ A
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (text)
       (parbreak))))
@@ -153055,7 +153055,7 @@ typst/footnote/footnote-in-table
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -153742,7 +153742,7 @@ typst/place/place-basic
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
@@ -156975,7 +156975,7 @@ typst/flow/issue-3641-float-loop
   (parbreak)
   (section
     (heading
-      (text))
+      (title (text)))
     (content
       (code
         (call
