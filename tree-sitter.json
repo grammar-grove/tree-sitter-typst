@@ -8,12 +8,13 @@
       "scope": "source.typst",
       "file-types": ["typ", "typst"],
       "highlights": ["queries/typst/highlights.scm"],
+      "tags": "queries/typst/tags.scm",
       "injections": ["queries/typst/injections.scm"],
       "injection-regex": "^typ(st)?$"
     }
   ],
   "metadata": {
-    "version": "0.13.2",
+    "version": "0.14.0",
     "license": "MIT",
     "description": "Tree Sitter grammar for Typst",
     "authors": [
