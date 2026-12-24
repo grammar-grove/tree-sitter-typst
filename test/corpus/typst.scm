@@ -36082,7 +36082,6 @@ typst/deco/highlight-stroke
 
 ====================|||
 typst/space/space-collapsing
-:skip
 ====================|||
 
 // Spacing around code constructs.
@@ -36102,6 +36101,117 @@ T#for _ in (none,) {"U"}V
 
 --------------------|||
 
+(source_file
+  (comment)
+  (text)
+  (code
+    (let
+      pattern: (ident)
+      value: (number)))
+  (text)
+  (code
+    (call
+      item: (ident)
+      (group
+        (ident)
+        (number))))
+  (linebreak)
+  (text)
+  (code
+    (let
+      pattern: (ident)
+      value: (number)))
+  (text)
+  (code
+    (call
+      item: (ident)
+      (group
+        (ident)
+        (number))))
+  (linebreak)
+  (text)
+  (code
+    (branch
+      condition: (bool)
+      (content
+        (text))))
+  (text)
+  (linebreak)
+  (text)
+  (code
+    (branch
+      condition: (bool)
+      (block
+        (string))))
+  (text)
+  (linebreak)
+  (text)
+  (code
+    (branch
+      condition: (bool)
+      (content
+        (text))
+      (content)))
+  (text)
+  (linebreak)
+  (code
+    (let
+      pattern: (ident)
+      value: (bool)))
+  (text)
+  (code
+    (while
+      condition: (ident)
+      (content
+        (code
+          (group
+            (assign
+              pattern: (ident)
+              value: (bool))))
+        (text))))
+  (text)
+  (linebreak)
+  (code
+    (let
+      pattern: (ident)
+      value: (bool)))
+  (text)
+  (code
+    (while
+      condition: (ident)
+      (block
+        (assign
+          pattern: (ident)
+          value: (bool))
+        (string))))
+  (text)
+  (linebreak)
+  (text)
+  (code
+    (for
+      pattern: (ident)
+      value: (group
+        (none))
+      (block
+        (string))))
+  (text)
+  (code
+    (let
+      pattern: (ident)
+      value: (string)))
+  (linebreak)
+  (code
+    (ident))
+  (text)
+  (linebreak)
+  (code
+    (ident))
+  (text)
+  (linebreak)
+  (code
+    (ident))
+  (text)
+  (parbreak))
 
 
 ====================|||
@@ -75700,7 +75810,6 @@ typst/newlines/newline-continuation-method-block-comment-after
 
 ====================|||
 typst/newlines/newline-continuation-method-line-comment-between
-:skip
 ====================|||
 
 #test({
@@ -75712,11 +75821,28 @@ typst/newlines/newline-continuation-method-line-comment-between
 
 --------------------|||
 
+(source_file
+  (code
+    (call
+      item: (ident)
+      (group
+        (block
+          (call
+            item: (field
+              (string)
+              (comment)
+              field: (ident))
+            (group)))
+        (group
+          (string)
+          (string)
+          (string)
+          (string)))))
+  (parbreak))
 
 
 ====================|||
 typst/newlines/newline-continuation-method-block-comment-between
-:skip
 ====================|||
 
 #test({
@@ -75727,11 +75853,28 @@ typst/newlines/newline-continuation-method-block-comment-between
 
 --------------------|||
 
+(source_file
+  (code
+    (call
+      item: (ident)
+      (group
+        (block
+          (call
+            item: (field
+              (string)
+              (comment)
+              field: (ident))
+            (group)))
+        (group
+          (string)
+          (string)
+          (string)
+          (string)))))
+  (parbreak))
 
 
 ====================|||
 typst/newlines/newline-continuation-method-comments-and-blanks
-:skip
 ====================|||
 
 #test({
@@ -75746,11 +75889,29 @@ typst/newlines/newline-continuation-method-comments-and-blanks
 
 --------------------|||
 
+(source_file
+  (code
+    (call
+      item: (ident)
+      (group
+        (block
+          (call
+            item: (field
+              (string)
+              (comment)
+              (comment)
+              field: (ident))
+            (group)))
+        (group
+          (string)
+          (string)
+          (string)
+          (string)))))
+  (parbreak))
 
 
 ====================|||
 typst/newlines/newline-continuation-if-else-comment
-:skip
 ====================|||
 
 #test({
@@ -75764,6 +75925,32 @@ typst/newlines/newline-continuation-if-else-comment
 }, "non-negative")
 --------------------|||
 
+(source_file
+  (code
+    (call
+      item: (ident)
+      (group
+        (block
+          (let
+            pattern: (call
+              item: (ident)
+              (group
+                (ident)))
+            value: (block
+              (branch
+                condition: (cmp
+                  (ident)
+                  (number))
+                (block
+                  (string))
+                (comment)
+                (block
+                  (string)))))
+          (call
+            item: (ident)
+            (group
+              (number))))
+        (string)))))
 
 
 ====================|||
@@ -92435,7 +92622,6 @@ typst/label/label-in-block
 
 ====================|||
 typst/label/label-unclosed-is-text
-:skip
 ====================|||
 
 // Test that incomplete label is text.
@@ -92444,6 +92630,18 @@ typst/label/label-unclosed-is-text
 
 --------------------|||
 
+(source_file
+  (comment)
+  (text)
+  (code
+    (branch
+      condition: (cmp
+        (number)
+        (number))
+      (content
+        (text))))
+  (text)
+  (parbreak))
 
 
 ====================|||

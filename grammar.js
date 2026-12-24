@@ -323,10 +323,13 @@ module.exports = grammar({
           $.call,
           $.content,
           $.context,
+          // These end with a body, so markup may follow them on the same line.
+          $.for,
+          $.while,
         ),
       ),
 
-    _stmt: ($) => choice($.let, $.set, $.import, $.include, $.for, $.while, $.show, $.return),
+    _stmt: ($) => choice($.let, $.set, $.import, $.include, $.show, $.return),
 
     _expr: ($) =>
       choice(
@@ -423,7 +426,8 @@ module.exports = grammar({
         seq(field("item", $._expr), choice(seq($._immediate_brack, $.content), seq($._immediate_paren, $.group))),
       ),
     field: ($) => prec(13, seq($._expr, ".", field("field", $.ident))),
-    label: ($) => seq("<", $._token_label, ">"),
+    // One token, so that a lone "<" in markup is text.
+    label: ($) => token(seq("<", /[\p{XID_Continue}\-][\p{XID_Continue}\-.:]*/, ">")),
     ref: ($) => seq("@", $._token_label, optional(seq($._immediate_brack, $.content))),
     content: ($) => seq(alias($._token_content, "["), content($), alias($._termination, "]"), $._immediate),
     group: ($) => seq("(", optional(":"), repeat(seq($._expr, ",")), optional($._expr), ")", $._immediate),

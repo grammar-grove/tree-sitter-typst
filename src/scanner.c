@@ -186,59 +186,28 @@ static uint32_t vec_u32_pop(struct vec_u32* self) {
 	}
 	return self->vec[--self->len];
 }
-// Precondition: the caller has already proven the whole scanner state fits in
-// tree-sitter's fixed serialization buffer (see the fit check in
-// tree_sitter_typst_external_scanner_serialize). This writes unbounded, so it must
-// never be called without that check. ~keep
-static size_t vec_u32_serialize(struct vec_u32* self, char* buffer) {
-	assert(self != NULL, "vec_u32_serialize");
-	size_t written = 0;
-	memcpy(buffer, &self->len, sizeof self->len);
-	written += sizeof self->len;
-	if (self->len > 0) {
-		memcpy(buffer + written, self->vec, self->len * sizeof(uint32_t));
-		written += self->len * sizeof(uint32_t);
-	}
-	return written;
+// The serialized state has a fixed size, so it is packed: each column as a LEB128 varint of its zigzag difference from
+// the previous one (one byte for the usual small steps) and each container kind in one byte. ~keep
+static bool write_varint(char* buffer, size_t* at, uint64_t value) {
+	do {
+		if (*at >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
+			return false;
+		}
+		buffer[(*at)++] = (char)((value & 0x7f) | (value > 0x7f ? 0x80 : 0));
+		value >>= 7;
+	} while (value > 0);
+	return true;
 }
-#define VEC_U32_DESERIALIZE_FAILED SIZE_MAX
-// Returns the number of bytes consumed, or VEC_U32_DESERIALIZE_FAILED if `remaining`
-// cannot hold the vector the buffer claims.
-//
-// The element count comes out of the buffer and is used directly as a memcpy length,
-// so it is only as trustworthy as the buffer. It must be bounded against `remaining`
-// *before* it is multiplied by the element size: that single check stops the
-// unbounded read, and stops `len * 4` and `sizeof(uint32_t) * cap` from wrapping into
-// an undersized allocation that the following memcpy would then overflow. The
-// assert() macro in this file expands to `while (false);`, so no check here is
-// load-bearing unless it is written as real control flow. ~keep
-static size_t vec_u32_deserialize(struct vec_u32* self, const char* buffer, size_t remaining) {
-	assert(self != NULL, "vec_u32_deserialize");
-	self->len = 0;
-	if (remaining < sizeof self->len) {
-		return VEC_U32_DESERIALIZE_FAILED;
-	}
-	size_t len = 0;
-	memcpy(&len, buffer, sizeof len);
-	size_t read = sizeof len;
-	if (len > (remaining - read) / sizeof(uint32_t)) {
-		return VEC_U32_DESERIALIZE_FAILED;
-	}
-	if (len > self->cap) {
-		self->cap = len;
-		self->vec = realloc(self->vec, sizeof(uint32_t) * self->cap);
-		assert(self->vec != NULL, "vec_u32_deserialize: malloc failed")
-		if (self->vec == NULL) {
-			self->cap = 0;
-			return VEC_U32_DESERIALIZE_FAILED;
+static bool read_varint(const char* buffer, size_t length, size_t* at, uint64_t* value) {
+	*value = 0;
+	for (unsigned shift = 0; shift < 64 && *at < length; shift += 7) {
+		uint8_t byte = (uint8_t)buffer[(*at)++];
+		*value |= (uint64_t)(byte & 0x7f) << shift;
+		if ((byte & 0x80) == 0) {
+			return true;
 		}
 	}
-	self->len = len;
-	if (len > 0) {
-		memcpy(self->vec, buffer + read, len * sizeof *self->vec);
-		read += len * sizeof *self->vec;
-	}
-	return read;
+	return false;
 }
 //////////////////////////////////////////////////////////////////// vec<u32> //
 
@@ -384,53 +353,62 @@ unsigned tree_sitter_typst_external_scanner_serialize(
 	char *buffer
 ) {
 	struct scanner* self = payload;
-	// The state is written all-or-nothing. If it does not fit, return 0: tree-sitter
-	// reads 0 as "no state to restore" and then calls deserialize with length == 0,
-	// which rebuilds exactly the base state the scanner starts from. Writing a
-	// truncated state instead would misframe the buffer -- the second vector's length
-	// prefix would be read from the trailing scalars and past the end of the buffer --
-	// and nothing in this format lets the reader detect that. ~keep
-	const size_t trailing = 4;
-	const size_t prefixes = 2 * sizeof(size_t);
-	const size_t budget = TREE_SITTER_SERIALIZATION_BUFFER_SIZE - prefixes - trailing;
-	// Compared as element counts so the byte count cannot overflow. The first clause
-	// short-circuits, so the subtraction in the second cannot wrap. ~keep
-	if (self->indentation.len > budget / sizeof(uint32_t)
-		|| self->containers.len > budget / sizeof(uint32_t) - self->indentation.len) {
+	// The state is written all-or-nothing. If it does not fit, return 0: tree-sitter then calls deserialize with
+	// length == 0, which rebuilds the base state the scanner starts from. ~keep
+	size_t at = 0;
+	buffer[at++] = self->immediate;
+	buffer[at++] = self->heading_level;
+	buffer[at++] = self->line_start;
+	buffer[at++] = self->raw_level;
+	if (!write_varint(buffer, &at, self->indentation.len)) {
 		return 0;
 	}
-	size_t written = 0;
-	written += vec_u32_serialize(&self->indentation, buffer + written);
-	written += vec_u32_serialize(&self->containers, buffer + written);
-	buffer[written++] = self->immediate;
-	buffer[written++] = self->heading_level;
-	buffer[written++] = self->line_start;
-	buffer[written++] = self->raw_level;
-	return written;
+	uint32_t previous = 0;
+	for (size_t i = 0; i < self->indentation.len; i++) {
+		int64_t delta = (int64_t)self->indentation.vec[i] - previous;
+		previous = self->indentation.vec[i];
+		if (!write_varint(buffer, &at, delta < 0 ? ((uint64_t)-delta << 1) - 1 : (uint64_t)delta << 1)) {
+			return 0;
+		}
+	}
+	if (self->containers.len > TREE_SITTER_SERIALIZATION_BUFFER_SIZE - at) {
+		return 0;
+	}
+	for (size_t i = 0; i < self->containers.len; i++) {
+		buffer[at++] = (char)self->containers.vec[i];
+	}
+	return (unsigned)at;
 }
 
 // Restore the serialized state, bounding every read against `length`. Returns false
 // if the buffer is short or misframed, leaving the scanner's state untrusted; the
 // caller then installs the base state. ~keep
 static bool scanner_try_deserialize(struct scanner* self, const char* buffer, size_t length) {
-	size_t read = vec_u32_deserialize(&self->indentation, buffer, length);
-	if (read == VEC_U32_DESERIALIZE_FAILED) {
+	size_t at = 0;
+	uint64_t count = 0;
+	if (length < 4) {
 		return false;
 	}
-	size_t step = vec_u32_deserialize(&self->containers, buffer + read, length - read);
-	if (step == VEC_U32_DESERIALIZE_FAILED) {
+	self->immediate = buffer[at++];
+	self->heading_level = buffer[at++];
+	self->line_start = buffer[at++];
+	self->raw_level = buffer[at++];
+	if (!read_varint(buffer, length, &at, &count)) {
 		return false;
 	}
-	read += step;
-	// The four trailing scalars are part of the state; a buffer that cannot supply
-	// them is truncated, not merely vector-less. ~keep
-	if (length - read < 4) {
-		return false;
+	uint32_t previous = 0;
+	for (uint64_t i = 0; i < count; i++) {
+		uint64_t zigzag = 0;
+		if (!read_varint(buffer, length, &at, &zigzag)) {
+			return false;
+		}
+		int64_t delta = (zigzag & 1) ? -(int64_t)(zigzag >> 1) - 1 : (int64_t)(zigzag >> 1);
+		previous = (uint32_t)(previous + delta);
+		vec_u32_push(&self->indentation, previous);
 	}
-	self->immediate = buffer[read++];
-	self->heading_level = buffer[read++];
-	self->line_start = buffer[read++];
-	self->raw_level = buffer[read++];
+	while (at < length) {
+		vec_u32_push(&self->containers, (uint8_t)buffer[at++]);
+	}
 	return true;
 }
 
@@ -508,6 +486,47 @@ static bool parse_space(struct scanner* self, TSLexer* lexer) {
 	}
 	self->immediate = false;
 	lex_accept(TOKEN_SPACE);
+}
+
+// Looks ahead over blank space and comments, to find what the next line of a code block starts with. Returns whether
+// there was a comment. Only for lookahead: the token end must already be marked. ~keep
+static bool skip_trivia(TSLexer* lexer) {
+	bool comment = false;
+	while (true) {
+		if (is_sp(lex_next) || is_lb(lex_next)) {
+			lex_advance();
+			continue;
+		}
+		if (lex_next != '/') {
+			return comment;
+		}
+		lex_advance();
+		if (lex_next == '/') {
+			while (!lexer->eof(lexer) && !is_lb(lex_next)) {
+				lex_advance();
+			}
+		}
+		else if (lex_next == '*') {
+			lex_advance();
+			size_t depth = 1;
+			while (depth > 0 && !lexer->eof(lexer)) {
+				uint32_t first = lex_next;
+				lex_advance();
+				if (first == '*' && lex_next == '/') {
+					lex_advance();
+					depth -= 1;
+				}
+				else if (first == '/' && lex_next == '*') {
+					lex_advance();
+					depth += 1;
+				}
+			}
+		}
+		else {
+			return comment;
+		}
+		comment = true;
+	}
 }
 
 bool tree_sitter_typst_external_scanner_scan(
@@ -1033,9 +1052,22 @@ bool tree_sitter_typst_external_scanner_scan(
 	if (valid_symbols[TOKEN_ELSE]) {
 		if (valid_symbols[TOKEN_BLOCKED_EXPR_END]) {
 			lexer->result_symbol = TOKEN_BLOCKED_EXPR_END;
+			bool line_break = false;
 			while (is_sp(lex_next) || is_lb(lex_next)) {
+				line_break |= is_lb(lex_next);
 				lex_advance();
 			}
+			// A comment before the next line's `.method` or `else` belongs to the tree, so lex the line break and the
+			// comment first and decide at the last line break. ~keep
+			if (line_break && lex_next == '/' && skip_trivia(lexer)) {
+				if (lex_next == '.') return false;
+				if (lex_next == 'e') {
+					lex_advance();
+					if (lex_next == 'l') return false;
+				}
+				return true;
+			}
+			if (line_break && lex_next == '.') return false;
 			if (lex_next != 'e') return true;
 			lex_advance();
 			if (lex_next != 'l') return true;
@@ -1083,9 +1115,7 @@ bool tree_sitter_typst_external_scanner_scan(
 		if (is_lb(lex_next)) {
 			lexer->mark_end(lexer);
 			lex_advance();
-			while (is_lb(lex_next) || is_sp(lex_next)) {
-				lexer->advance(lexer, false);
-			}
+			skip_trivia(lexer);
 			if (lex_next == '.') {
 				return false;
 			}

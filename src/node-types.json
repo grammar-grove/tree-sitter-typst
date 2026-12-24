@@ -4071,11 +4071,6 @@
     }
   },
   {
-    "type": "label",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "lambda",
     "named": true,
     "fields": {
@@ -7667,6 +7662,10 @@
   {
     "type": "include",
     "named": false
+  },
+  {
+    "type": "label",
+    "named": true
   },
   {
     "type": "let",
