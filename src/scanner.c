@@ -850,6 +850,42 @@ static bool scan(
 		return true;
 	}
 
+	// An `if` that ends a statement: an `else` may still follow, otherwise the statement ends at the line break, `;`,
+	// `]` or the end of input. The blank space is skipped, so that the end stays where the body ended. ~keep
+	if (valid_symbols[TOKEN_ELSE] && valid_symbols[TOKEN_INLINED_STMT_END] && !valid_symbols[TOKEN_BLOCKED_EXPR_END]) {
+		bool line_break = false;
+		while (is_sp(lex_next) || is_lb(lex_next)) {
+			line_break |= is_lb(lex_next);
+			lexer->advance(lexer, true);
+		}
+		if (lex_next != '/') {
+			const char* word = "else";
+			while (*word != '\0' && lex_next == (uint32_t)*word) {
+				lex_advance();
+				word++;
+			}
+			if (*word == '\0' && !is_id_continue(lex_next) && lex_next != '-') {
+				self->immediate = false;
+				lex_accept(TOKEN_ELSE);
+			}
+			if (line_break) {
+				lexer->result_symbol = TOKEN_INLINED_STMT_END;
+				return true;
+			}
+			if (*word != 'e') {
+				return false;
+			}
+			if (lex_next == ';') {
+				lex_advance();
+				lex_accept(TOKEN_INLINED_STMT_END);
+			}
+			if (lexer->eof(lexer) || lex_next == ']') {
+				lex_accept(TOKEN_INLINED_STMT_END);
+			}
+			return false;
+		}
+	}
+
 	// SPACE
 	if (parse_space(self, lexer, valid_symbols[TOKEN_ANTI_MARKUP])) {
 		return true;
