@@ -18,8 +18,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-- Nesting is limited: the parser keeps one entry per open block, markup delimiter, heading level and list indentation in
-  Tree-sitter's 1024-byte scanner state, at most 1024 of each. Deeper input is a parse error.
+- Nesting is limited: the parser keeps one entry per open content block, markup delimiter, heading level and list
+  indentation in Tree-sitter's 1024-byte scanner state, at most 1024 of each. Deeper input is a parse error.
 
 ## Develop
 
