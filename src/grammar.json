@@ -2439,6 +2439,50 @@
       "type": "SYMBOL",
       "name": "_token_unit"
     },
+    "_token_unit": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "pt"
+          },
+          {
+            "type": "STRING",
+            "value": "mm"
+          },
+          {
+            "type": "STRING",
+            "value": "cm"
+          },
+          {
+            "type": "STRING",
+            "value": "in"
+          },
+          {
+            "type": "STRING",
+            "value": "deg"
+          },
+          {
+            "type": "STRING",
+            "value": "rad"
+          },
+          {
+            "type": "STRING",
+            "value": "em"
+          },
+          {
+            "type": "STRING",
+            "value": "fr"
+          },
+          {
+            "type": "STRING",
+            "value": "%"
+          }
+        ]
+      }
+    },
     "bool": {
       "type": "CHOICE",
       "members": [
@@ -2453,66 +2497,100 @@
       ]
     },
     "number": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "TOKEN",
-            "content": {
-              "type": "CHOICE",
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "TOKEN",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "0x[0-9a-fA-F]+"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0o[0-7]+"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0b[01]+"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SEQ",
               "members": [
                 {
-                  "type": "PATTERN",
-                  "value": "0x[0-9a-fA-F]+"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "TOKEN",
+                          "content": {
+                            "type": "PATTERN",
+                            "value": "[0-9]+"
+                          }
+                        },
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "_trailing_dot"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "TOKEN",
+                      "content": {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]*\\.[0-9]+([eE][+-]?[0-9]+)?"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]+[eE][+-]?[0-9]+"
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "PATTERN",
-                  "value": "0o[0-7]+"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "0b[01]+"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "[0-9]+(\\.([0-9]+(e[+-]?[0-9]+)?)?)?"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "\\.?[0-9]+(e[+-]?[0-9]+)?"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "unit"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 }
               ]
             }
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_immediate"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "unit"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_immediate"
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_number_end"
+        }
+      ]
     },
     "string": {
       "type": "SEQ",
@@ -3934,7 +4012,11 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_token_unit"
+      "name": "_number_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_trailing_dot"
     },
     {
       "type": "SYMBOL",
