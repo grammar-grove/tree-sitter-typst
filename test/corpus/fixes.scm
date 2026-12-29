@@ -127,3 +127,66 @@ else {c}
   (code (let pattern: (ident) value: (branch condition: (ident) (block (ident)))))
   (code (show pattern: (ident) value: (lambda pattern: (ident) value: (branch condition: (ident) (block (ident))))))
   (code (let pattern: (ident) value: (branch condition: (ident) (block (ident)) (block (ident))))))
+
+=====================|||
+Decimal units and integers with a base prefix
+=====================|||
+#(1pt, 2mm, 3cm, 4in, 5deg, 6rad, 7em, 8fr, 9%, 0x1f, 0o7, 0b1)
+---------------------|||
+
+(source_file (code (group
+  (number (unit)) (number (unit)) (number (unit)) (number (unit))
+  (number (unit)) (number (unit)) (number (unit)) (number (unit)) (number (unit))
+  (number) (number) (number))))
+
+=====================|||
+Unknown decimal suffix
+:error
+=====================|||
+#let x = 1foo
+---------------------|||
+
+=====================|||
+Unknown hexadecimal suffix
+:error
+=====================|||
+#let y = 0x1g
+---------------------|||
+
+=====================|||
+A known unit after a binary number
+:error
+=====================|||
+#0b10pt
+---------------------|||
+
+=====================|||
+Percent after an octal number
+:error
+=====================|||
+#0o7%
+---------------------|||
+
+=====================|||
+An inline number cannot split an unknown suffix into a unit and markup
+:error
+=====================|||
+#1ptx
+---------------------|||
+
+=====================|||
+Percent after a hexadecimal number
+:error
+=====================|||
+#0xff%
+---------------------|||
+
+=====================|||
+An exponent and a field access beside units
+=====================|||
+#(1E2pt, 4.2e-3em, 0.%, 1.bit-not())
+---------------------|||
+
+(source_file (code (group
+  (number (unit)) (number (unit)) (number (unit))
+  (call item: (field (number) field: (ident)) (group)))))

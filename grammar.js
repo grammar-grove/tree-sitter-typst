@@ -57,7 +57,8 @@ module.exports = grammar({
     $._token_math_frac,
     $._token_math_group_end,
     $._token_else,
-    $._token_unit,
+    $._number_end,
+    $._trailing_dot,
     $._token_url,
     $._token_item,
     $._token_term,
@@ -401,22 +402,21 @@ module.exports = grammar({
     _identifier: ($) => /[\p{XID_Start}_][\p{XID_Continue}\-]*/,
     ident: ($) => seq($._identifier, $._immediate),
     unit: ($) => $._token_unit,
+    _token_unit: (_) => token.immediate(choice("pt", "mm", "cm", "in", "deg", "rad", "em", "fr", "%")),
     bool: ($) => choice("true", "false"),
     number: ($) =>
-      prec.right(
-        seq(
-          token(
+      seq(
+        choice(
+          token(choice(/0x[0-9a-fA-F]+/, /0o[0-7]+/, /0b[01]+/)),
+          seq(
             choice(
-              /0x[0-9a-fA-F]+/,
-              /0o[0-7]+/,
-              /0b[01]+/,
-              /[0-9]+(\.([0-9]+(e[+-]?[0-9]+)?)?)?/,
-              /\.?[0-9]+(e[+-]?[0-9]+)?/,
+              seq(token(/[0-9]+/), optional($._trailing_dot)),
+              token(choice(/[0-9]*\.[0-9]+([eE][+-]?[0-9]+)?/, /[0-9]+[eE][+-]?[0-9]+/)),
             ),
+            optional($.unit),
           ),
-          $._immediate,
-          optional(seq($.unit, $._immediate)),
         ),
+        $._number_end,
       ),
     string: ($) => seq('"', repeat(choice($._token_string_blob, $.escape, $._string_space_escape)), '"', $._immediate),
     // A backslash before blank space stands for itself in a string.

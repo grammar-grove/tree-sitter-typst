@@ -78926,22 +78926,22 @@ typst/calc/calc-bit-logical
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (not
-            (group)))
+        (call
+          (field
+            (number)
+            (ident))
+          (group))
         (sign
           (number)))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (not
-            (group)))
+        (call
+          (field
+            (number)
+            (ident))
+          (group))
         (sign
           (number)))))
   (code
@@ -78960,25 +78960,23 @@ typst/calc/calc-bit-logical
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
@@ -78997,39 +78995,12 @@ typst/calc/calc-bit-logical
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (sign
-                (number)))))
-        (number))))
-  (code
-    (call
-      (ident)
-      (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (sign
-                (number)))))
-        (sign
-          (number)))))
-  (code
-    (call
-      (ident)
-      (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (sign
               (number))))
         (number))))
   (code
@@ -79038,25 +79009,23 @@ typst/calc/calc-bit-logical
       (group
         (call
           (field
-            (group
-              (sign
-                (number)))
+            (number)
             (ident))
           (group
-            (number)))
+            (sign
+              (number))))
         (sign
           (number)))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
@@ -79076,13 +79045,37 @@ typst/calc/calc-bit-logical
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
+        (number))))
+  (code
+    (call
+      (ident)
+      (group
+        (call
+          (field
             (group
-              (number))))
+              (sign
+                (number)))
+            (ident))
+          (group
+            (number)))
+        (sign
+          (number)))))
+  (code
+    (call
+      (ident)
+      (group
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
@@ -79102,13 +79095,12 @@ typst/calc/calc-bit-logical
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (parbreak))
 
@@ -79137,49 +79129,45 @@ typst/calc/calc-bit-shift
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)))
         (number))))
   (code
     (call
@@ -79213,16 +79201,15 @@ typst/calc/calc-bit-shift
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number)
-              (tagged
-                (ident)
-                (bool)))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)
+            (tagged
+              (ident)
+              (bool))))
         (number))))
   (code
     (call
@@ -79244,16 +79231,15 @@ typst/calc/calc-bit-shift
     (call
       (ident)
       (group
-        (sub
-          (number
-            (unit))
-          (call
-            (ident)
-            (group
-              (number)
-              (tagged
-                (ident)
-                (bool)))))
+        (call
+          (field
+            (number)
+            (ident))
+          (group
+            (number)
+            (tagged
+              (ident)
+              (bool))))
         (number))))
   (code
     (call
@@ -79286,9 +79272,12 @@ typst/calc/calc-bit-shift-too-large
 (source_file
   (comment)
   (code
-    (number
-      (unit)))
-  (text)
+    (call
+      (field
+        (number)
+        (ident))
+      (group
+        (number))))
   (parbreak))
 
 ====================|||
@@ -79304,9 +79293,13 @@ typst/calc/calc-bit-lshift-negative
 (source_file
   (comment)
   (code
-    (number
-      (unit)))
-  (text)
+    (call
+      (field
+        (number)
+        (ident))
+      (group
+        (sign
+          (number)))))
   (parbreak))
 
 ====================|||
@@ -79322,9 +79315,13 @@ typst/calc/calc-bit-rshift-negative
 (source_file
   (comment)
   (code
-    (number
-      (unit)))
-  (text)
+    (call
+      (field
+        (number)
+        (ident))
+      (group
+        (sign
+          (number)))))
   (parbreak))
 
 ====================|||
@@ -80927,6 +80924,7 @@ typst/int/int-base-alternative
 
 ====================|||
 typst/int/int-base-binary-invalid
+:error
 ====================|||
 
 // Error: 2-7 invalid binary number: 0b123
@@ -80935,15 +80933,9 @@ typst/int/int-base-binary-invalid
 
 --------------------|||
 
-(source_file
-  (comment)
-  (code
-    (number))
-  (text)
-  (parbreak))
-
 ====================|||
 typst/int/int-base-hex-invalid
+:error
 ====================|||
 
 // Error: 2-8 invalid hexadecimal number: 0x123z
@@ -80951,13 +80943,6 @@ typst/int/int-base-hex-invalid
 
 
 --------------------|||
-
-(source_file
-  (comment)
-  (code
-    (number
-      (unit)))
-  (parbreak))
 
 ====================|||
 typst/int/int-constructor
@@ -81527,18 +81512,17 @@ typst/int/int-from-and-to-bytes
             (ident)
             (ident))
           (group
-            (sub
-              (number
-                (unit))
-              (call
-                (ident)
-                (group
-                  (tagged
-                    (ident)
-                    (string))
-                  (tagged
-                    (ident)
-                    (number)))))
+            (call
+              (field
+                (number)
+                (ident))
+              (group
+                (tagged
+                  (ident)
+                  (string))
+                (tagged
+                  (ident)
+                  (number))))
             (tagged
               (ident)
               (string))
@@ -81555,18 +81539,17 @@ typst/int/int-from-and-to-bytes
             (ident)
             (ident))
           (group
-            (sub
-              (number
-                (unit))
-              (call
-                (ident)
-                (group
-                  (tagged
-                    (ident)
-                    (string))
-                  (tagged
-                    (ident)
-                    (number)))))
+            (call
+              (field
+                (number)
+                (ident))
+              (group
+                (tagged
+                  (ident)
+                  (string))
+                (tagged
+                  (ident)
+                  (number))))
             (tagged
               (ident)
               (string))
@@ -81583,18 +81566,17 @@ typst/int/int-from-and-to-bytes
             (ident)
             (ident))
           (group
-            (sub
-              (number
-                (unit))
-              (call
-                (ident)
-                (group
-                  (tagged
-                    (ident)
-                    (string))
-                  (tagged
-                    (ident)
-                    (number)))))
+            (call
+              (field
+                (number)
+                (ident))
+              (group
+                (tagged
+                  (ident)
+                  (string))
+                (tagged
+                  (ident)
+                  (number))))
             (tagged
               (ident)
               (string))
@@ -81839,17 +81821,12 @@ typst/int/issue-int-constructor
 
 ====================|||
 typst/int/number-invalid-suffix
+:error
 ====================|||
 
 // Error: 2-4 invalid number suffix: u
 #1u
 --------------------|||
-
-(source_file
-  (comment)
-  (code
-    (number
-      (unit))))
 
 ====================|||
 typst/context/context-body-atomic-in-markup
@@ -92377,40 +92354,25 @@ typst/float/float-syntax-edge-cases
   (comment)
   (comment)
   (parbreak)
-  (code
-    (number))
-  (code
-    (number))
-  (text)
-  (code
-    (number))
-  (code
-    (number))
+  (code (number))
+  (code (number))
+  (code (number))
+  (code (field (number) (ident)))
+  (comment)
+  (code (field (number) (ident)))
+  (code (field (number) (ident)))
   (text)
   (comment)
-  (code
-    (number
-      (unit)))
-  (code
-    (number))
+  (ERROR)
   (text)
   (comment)
-  (code
-    (number
-      (unit)))
-  (comment)
-  (code
-    (number
-      (unit)))
+  (ERROR)
   (text)
   (comment)
-  (code
-    (number))
-  (text)
+  (code (ERROR) (ident))
   (comment)
-  (code
-    (number
-      (unit))))
+  (ERROR)
+  (text))
 
 ====================|||
 typst/plugin/plugin-basic
@@ -108929,6 +108891,7 @@ typst/length/length-ignore-em-inches-hint
 
 ====================|||
 typst/length/issue-5519-length-base
+:error
 ====================|||
 
 // Error: 2-9 invalid base-2 prefix
@@ -108937,14 +108900,6 @@ typst/length/issue-5519-length-base
 
 
 --------------------|||
-
-(source_file
-  (comment)
-  (comment)
-  (code
-    (number
-      (unit)))
-  (parbreak))
 
 ====================|||
 typst/length/number-syntax-edge-cases
@@ -108983,55 +108938,28 @@ typst/length/number-syntax-edge-cases
   (comment)
   (parbreak)
   (comment)
-  (code
-    (number
-      (unit)))
-  (code
-    (number
-      (unit)))
-  (code
-    (number
-      (unit)))
-  (code
-    (number))
+  (code (number (unit)))
+  (code (number (unit)))
+  (code (number (unit)))
+  (code (number (unit)))
+  (code (number (unit)))
+  (code (number (unit)))
+  (ERROR (unit))
   (text)
-  (code
-    (number
-      (unit)))
-  (code
-    (number
-      (unit)))
-  (code
-    (number
-      (unit)))
-  (text)
-  (code
-    (number
-      (unit)))
+  (code (number (unit)))
   (comment)
-  (code
-    (number
-      (unit)))
+  (code (ERROR) (ident))
   (comment)
-  (code
-    (number
-      (unit)))
+  (code (ERROR (unit)) (ident))
   (comment)
-  (code
-    (number))
+  (code (ERROR) (ident))
+  (comment)
+  (code (ERROR) (ident))
+  (comment)
+  (ERROR)
   (text)
   (comment)
-  (code
-    (number))
-  (text)
-  (comment)
-  (code
-    (number))
-  (text)
-  (comment)
-  (code
-    (number
-      (unit)))
+  (code (ERROR) (ident))
   (text))
 
 ====================|||
@@ -125535,6 +125463,7 @@ typst/relative/relative-fields
 
 ====================|||
 typst/relative/double-percent
+:error
 ====================|||
 
 // Test for two percent signs in a row.
@@ -125542,14 +125471,6 @@ typst/relative/double-percent
 
 
 --------------------|||
-
-(source_file
-  (comment)
-  (code
-    (number
-      (unit)))
-  (text)
-  (parbreak))
 
 ====================|||
 typst/relative/double-percent-error

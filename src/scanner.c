@@ -37,7 +37,8 @@ enum token_type {
 	TOKEN_MATH_FRAC,
 	TOKEN_MATH_GROUP_END,
 	TOKEN_ELSE,
-	TOKEN_UNIT,
+	TOKEN_NUMBER_END,
+	TOKEN_TRAILING_DOT,
 	TOKEN_URL,
 	TOKEN_ITEM,
 	TOKEN_TERM,
@@ -593,6 +594,25 @@ static bool scan(
 		return true;
 	}
 
+	// A suffix is a single run. Do not let an inline number end before
+	// the lexer has consumed the whole unit, leaving the rest as markup.
+	if (valid_symbols[TOKEN_NUMBER_END]) {
+		if (valid_symbols[TOKEN_TRAILING_DOT] && lex_next == '.') {
+			// A dot before a field name belongs to the field, as in 1.bit-not().
+			lex_advance();
+			if (lex_next != '.' && lex_next != '_' && !is_id_start(lex_next)) {
+				lex_accept(TOKEN_TRAILING_DOT);
+			}
+		}
+		else if ((lex_next >= 'a' && lex_next <= 'z') || (lex_next >= 'A' && lex_next <= 'Z') ||
+			(lex_next >= '0' && lex_next <= '9') || lex_next == '%') {
+			return false;
+		}
+		self->immediate = true;
+		lexer->result_symbol = TOKEN_NUMBER_END;
+		return true;
+	}
+
 	// must be before SPACE and COMMENT
 	// this set the immediate flag to true
 	if (valid_symbols[TOKEN_IMMEDIATE_SET]) {
@@ -768,20 +788,6 @@ static bool scan(
 		}
 	}
 
-	// suffix to number literal
-	if (valid_symbols[TOKEN_UNIT] && self->immediate) {
-		if (lex_next == '%') {
-			lex_advance();
-			lex_accept(TOKEN_UNIT);
-		}
-		if (lex_next >= 'a' && lex_next <= 'z') {
-			lex_advance();
-			while (lex_next >= 'a' && lex_next <= 'z') {
-				lex_advance();
-			}
-			lex_accept(TOKEN_UNIT);
-		}
-	}
 	if (valid_symbols[TOKEN_INLINED_ITEM_END]) {
 		if (self->immediate) {
 			if (valid_symbols[TOKEN_IMMEDIATE_BRACK] && lex_next == '[') {
